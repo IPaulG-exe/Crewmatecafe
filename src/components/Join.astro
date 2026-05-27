@@ -1,0 +1,137 @@
+---
+---
+<section class="join" id="join">
+  <div class="container">
+    <div class="join-card">
+      <div class="join-decoration">
+        <div class="deco-circle c1"></div>
+        <div class="deco-circle c2"></div>
+        <div class="deco-circle c3"></div>
+      </div>
+      <div class="join-content">
+        <img src="/logo.webp" alt="Crewmate Cafe Logo" class="join-logo" />
+        <div class="join-text">
+          <h2 class="join-title">Bereit für den Beitritt?</h2>
+          <p class="join-sub">
+            Kein langer Onboarding-Prozess. Tritt einfach bei, sag Hallo und spring direkt ins nächste Game rein. 
+            Wir freuen uns auf dich! <span style="opacity:0.7">— Sus oder nicht, du bist herzlich willkommen.</span>
+          </p>
+          <div class="join-perks">
+            <div class="perk">✅ Kostenlos & für alle offen</div>
+            <div class="perk">✅ Aktive Mods & nette Community</div>
+            <div class="perk">✅ Täglich neue Events</div>
+            <div class="perk">✅ Kein Impostor bei uns (meistens 😈)</div>
+          </div>
+          <a href="https://discord.gg/NemqDJUmTx" class="btn-join" target="_blank" rel="noopener noreferrer">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="white"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057c.003.018.015.036.028.048a19.905 19.905 0 0 0 5.993 3.03.077.077 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03z"/></svg>
+            Jetzt dem Server beitreten
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .join {
+    padding: 100px 0 80px;
+  }
+  .join-card {
+    background: linear-gradient(135deg, var(--green-dark) 0%, var(--green) 50%, var(--green-light) 100%);
+    border-radius: 28px;
+    padding: 64px 56px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+  }
+
+  /* Decoration */
+  .join-decoration { position: absolute; inset: 0; pointer-events: none; }
+  .deco-circle {
+    position: absolute;
+    border-radius: 50%;
+    border: 2px solid rgba(255,255,255,0.1);
+  }
+  .c1 { width: 400px; height: 400px; top: -150px; right: -100px; }
+  .c2 { width: 240px; height: 240px; bottom: -80px; left: 100px; border-style: dashed; }
+  .c3 { width: 120px; height: 120px; top: 40px; left: -30px; }
+
+  .join-content {
+    display: flex;
+    align-items: center;
+    gap: 48px;
+    position: relative;
+    z-index: 2;
+  }
+  .join-logo {
+    width: 160px; height: 160px;
+    object-fit: contain;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.12);
+    padding: 12px;
+    flex-shrink: 0;
+    filter: drop-shadow(0 8px 24px rgba(0,0,0,0.2));
+    animation: float 4s ease-in-out infinite;
+    border: 3px solid rgba(255,255,255,0.25);
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+  .join-text { color: white; flex: 1; }
+  .join-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    margin-bottom: 14px;
+    text-shadow: 0 2px 12px rgba(0,0,0,0.15);
+  }
+  .join-sub {
+    font-size: 1rem;
+    opacity: 0.9;
+    line-height: 1.7;
+    margin-bottom: 24px;
+    max-width: 520px;
+  }
+  .join-perks {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 24px;
+    margin-bottom: 32px;
+  }
+  .perk {
+    font-size: 0.88rem;
+    font-weight: 700;
+    opacity: 0.92;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .btn-join {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--discord);
+    color: white;
+    font-weight: 800;
+    font-size: 1.08rem;
+    padding: 16px 36px;
+    border-radius: 18px;
+    box-shadow: 0 8px 28px rgba(0,0,0,0.25);
+    transition: all 0.22s;
+    font-family: var(--font-body);
+  }
+  .btn-join:hover {
+    background: var(--discord-hover);
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 14px 36px rgba(0,0,0,0.3);
+  }
+  .btn-join:active { transform: scale(0.99); }
+
+  @media (max-width: 760px) {
+    .join-card { padding: 40px 24px; }
+    .join-content { flex-direction: column; text-align: center; gap: 28px; }
+    .join-logo { width: 120px; height: 120px; }
+    .join-perks { grid-template-columns: 1fr; gap: 6px; }
+    .join-sub { margin-left: auto; margin-right: auto; }
+  }
+</style>

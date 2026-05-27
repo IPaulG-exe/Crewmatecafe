@@ -1,0 +1,260 @@
+---
+interface Props {
+  title: string;
+  description?: string;
+}
+const { title, description = "Crewmate Cafe – Dein Among Us Community Discord Server" } = Astro.props;
+---
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content={description} />
+  <title>{title} | Crewmate Cafe ☕</title>
+  <link rel="icon" type="image/webp" href="/logo.webp" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style is:global>
+    :root {
+      --green: #5e8c61;
+      --green-light: #7ab87d;
+      --green-dark: #3d5e40;
+      --cream: #fff7ec;
+      --cream-dark: #f7e9d0;
+      --brown: #8b5e3c;
+      --brown-dark: #5a3720;
+      --mug: #6b4f3a;
+      --cat: #d4cfc9;
+      --white: #ffffff;
+      --text: #2c1f14;
+      --text-soft: #6b5040;
+      --discord: #5865F2;
+      --discord-hover: #4752c4;
+      --red: #e05c5c;
+      --yellow: #f0c040;
+      --font-display: 'Fredoka One', cursive;
+      --font-body: 'Nunito', sans-serif;
+      --radius: 20px;
+      --shadow: 0 10px 36px rgba(94,140,97,0.20);
+      --shadow-lg: 0 18px 60px rgba(94,140,97,0.24);
+      --bg: var(--cream);
+      --surface: rgba(255,255,255,0.55);
+      --surface-soft: rgba(253,246,236,0.45);
+      --surface-strong: rgba(255,255,255,0.85);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-body);
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    body.dark-mode {
+      --bg: #0f1320;
+      --cream: #141826;
+      --cream-dark: #1f263b;
+      --brown: #7f5836;
+      --brown-dark: #472f1f;
+      --mug: #6b4f3a;
+      --cat: #1d2439;
+      --white: #f6eddc;
+      --text: #ece3d3;
+      --text-soft: #b7a88f;
+      --discord: #5d77ff;
+      --discord-hover: #3f51f7;
+      --green: #7cc78c;
+      --green-light: #96d9a4;
+      --green-dark: #b4e1bd;
+      --shadow: 0 14px 44px rgba(0,0,0,0.32);
+      --shadow-lg: 0 24px 70px rgba(0,0,0,0.40);
+      --surface: rgba(22, 30, 50, 0.84);
+      --surface-soft: rgba(18, 24, 40, 0.82);
+      --surface-strong: rgba(12, 16, 28, 0.96);
+    }
+    ::selection { background: var(--green-light); color: white; }
+
+    /* Noise texture overlay */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      opacity: 0.03;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 200px;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    a { text-decoration: none; color: inherit; }
+    img { max-width: 100%; }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: var(--cream-dark); }
+    ::-webkit-scrollbar-thumb { background: var(--green); border-radius: 4px; }
+    body.dark-mode ::-webkit-scrollbar-track { background: #161c2f; }
+    body.dark-mode ::-webkit-scrollbar-thumb { background: var(--green); }
+
+    /* Page-level scroll snap + section animations */
+    main {
+      scroll-snap-type: y proximity;
+    }
+    main > * {
+      scroll-snap-align: start;
+      scroll-snap-stop: normal;
+      min-height: calc(100vh - 70px);
+      padding: 60px 0;
+      transition: transform 0.7s cubic-bezier(.2,.9,.2,1), opacity 0.7s ease;
+      will-change: transform, opacity;
+    }
+    .section-animate { opacity: 0; transform: translateY(24px) scale(0.996); }
+    .section-animate.in-view { opacity: 1; transform: translateY(0) scale(1); }
+
+    /* Subtle 'creamy card' backdrop for section containers */
+    main > * .container {
+      background: linear-gradient(180deg, var(--surface), var(--surface-soft));
+      border-radius: calc(var(--radius) - 6px);
+      box-shadow: var(--shadow);
+      padding: 36px;
+    }
+    @media (max-width: 800px) {
+      main > * { min-height: unset; padding: 40px 0; }
+      main > * .container { padding: 20px; border-radius: 14px; }
+    }
+
+    body.dark-mode .navbar {
+      background: rgba(8, 12, 22, 0.92);
+      border-color: rgba(255,255,255,0.08);
+    }
+    body.dark-mode .nav-logo {
+      color: var(--white);
+    }
+    body.dark-mode .nav-links a {
+      color: var(--text-soft);
+    }
+    body.dark-mode .nav-links a:hover {
+      background: rgba(255,255,255,0.1);
+      color: var(--white);
+    }
+    body.dark-mode .nav-cta,
+    body.dark-mode .mobile-cta {
+      background: var(--discord);
+    }
+    body.dark-mode .nav-cta:hover {
+      background: var(--discord-hover) !important;
+    }
+    body.dark-mode .mobile-menu {
+      background: rgba(8, 12, 22, 0.95);
+      border-color: rgba(255,255,255,0.08);
+    }
+    body.dark-mode .mobile-menu a {
+      color: var(--text-soft);
+    }
+    body.dark-mode .mobile-menu a:hover {
+      background: rgba(255,255,255,0.1);
+      color: var(--white);
+    }
+
+    body.dark-mode .poll-card,
+    body.dark-mode .teams-card,
+    body.dark-mode .activity-feed,
+    body.dark-mode .contact-card,
+    body.dark-mode .page-card,
+    body.dark-mode .page-note,
+    body.dark-mode .activity-card {
+      background: rgba(18, 24, 42, 0.92);
+      border-color: rgba(255,255,255,0.08);
+    }
+    body.dark-mode .team-item {
+      background: rgba(255,255,255,0.04);
+    }
+    body.dark-mode .poll-card,
+    body.dark-mode .teams-card,
+    body.dark-mode .activity-feed,
+    body.dark-mode .activity-card {
+      box-shadow: 0 16px 50px rgba(0,0,0,0.24);
+    }
+    body.dark-mode .activity-tag {
+      color: var(--white);
+      background: rgba(124, 199, 140, 0.18);
+      border-color: rgba(124, 199, 140, 0.2);
+    }
+    body.dark-mode .footer {
+      background: #070b17;
+      color: rgba(255,255,255,0.82);
+    }
+    body.dark-mode .footer a {
+      color: rgba(255,255,255,0.7);
+    }
+    body.dark-mode .footer a:hover {
+      color: rgba(255,255,255,0.95);
+    }
+    body.dark-mode .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+    body.dark-mode .footer-bottom p {
+      opacity: 0.55;
+    }
+    body.dark-mode .page-note {
+      background: linear-gradient(135deg, rgba(124,199,140,0.08), rgba(20, 28, 44, 0.95));
+    }
+    body.dark-mode .hero {
+      background: radial-gradient(circle at top left, rgba(124,199,140,0.1), transparent 30%), radial-gradient(circle at bottom right, rgba(240,192,64,0.06), transparent 25%);
+    }
+    body.dark-mode .hero-sub,
+    body.dark-mode .stat-label,
+    body.dark-mode .scroll-hint {
+      color: var(--text-soft);
+    }
+  </style>
+</head>
+<body>
+  <slot />
+
+  <script>
+    // Section enter/exit observer: fügt .in-view hinzu
+    document.addEventListener('DOMContentLoaded', () => {
+      const sections = Array.from(document.querySelectorAll('main > section, main > *'));
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) entry.target.classList.add('in-view');
+          else entry.target.classList.remove('in-view');
+        });
+      }, { threshold: 0.36 });
+
+      sections.forEach(s => {
+        s.classList.add('section-animate');
+        io.observe(s);
+      });
+
+      const themeButton = document.getElementById('themeToggle');
+      const setTheme = (mode) => {
+        document.body.classList.toggle('dark-mode', mode === 'dark');
+        if (!themeButton) return;
+        themeButton.textContent = mode === 'dark' ? '☀' : '🌙';
+        themeButton.setAttribute('aria-label', mode === 'dark' ? 'Hellen Modus aktivieren' : 'Dunkelmodus aktivieren');
+      };
+
+      const storedTheme = localStorage.getItem('theme');
+      const preferredTheme = storedTheme || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      setTheme(preferredTheme);
+
+      themeButton?.addEventListener('click', () => {
+        const nextTheme = document.body.classList.contains('dark-mode') ? 'light' : 'dark';
+        setTheme(nextTheme);
+        localStorage.setItem('theme', nextTheme);
+      });
+    });
+  </script>
+</body>
+</html>

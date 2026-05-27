@@ -1,0 +1,16 @@
+{
+  "name": "crewmate-cafe",
+  "type": "module",
+  "version": "0.0.1",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/react": "^5.0.5",
+    "astro": "^6.3.7",
+    "react": "^18.3.0",
+    "react-dom": "^18.3.0"
+  }
+}

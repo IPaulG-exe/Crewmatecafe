@@ -1,0 +1,161 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout title="Kontakt">
+  <Navbar />
+  <main class="page-shell">
+    <section class="page-hero">
+      <p class="eyebrow">Crewmate Cafe</p>
+      <h1>Kontakt</h1>
+      <p class="page-intro">
+        Hast du Fragen, einen Vorschlag oder möchtest du einfach Hallo sagen? Hier findest du die besten Wege,
+        uns zu erreichen.
+      </p>
+    </section>
+
+    <section class="contact-grid">
+      <article class="contact-card">
+        <h2>Discord</h2>
+        <p>Der schnellste Weg ist unser Discord-Server. Dort kannst du direkt mit der Community und den Moderatoren sprechen.</p>
+        <a href="https://discord.gg/NemqDJUmTx" target="_blank" rel="noopener noreferrer" class="contact-link">
+          Zum Discord beitreten
+        </a>
+      </article>
+
+      <article class="contact-card">
+        <h2>Regeln & Support</h2>
+        <p>Für Fragen rund um die Serverregeln, Verhaltenshinweise oder bei Unsicherheiten kannst du dich gerne an die Moderation wenden.</p>
+        <a href="/regeln" class="contact-link secondary">Regeln ansehen</a>
+      </article>
+    </section>
+
+    <section class="page-note">
+      <h2>Was du kurz vorab wissen solltest</h2>
+      <p>
+        Bitte überprüfe zuerst die <a href="/regeln">Regeln</a> und die FAQ auf der Startseite. So antworten wir auf viele Fragen schneller.
+      </p>
+    </section>
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  .page-shell {
+    padding: 64px 24px 96px;
+    max-width: 980px;
+    margin: 0 auto;
+  }
+
+  .page-hero {
+    margin-bottom: 28px;
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: var(--green-dark);
+    margin-bottom: 12px;
+  }
+
+  .page-hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2.1rem, 3vw, 2.8rem);
+    color: var(--green-dark);
+    margin-bottom: 12px;
+  }
+
+  .page-intro {
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: var(--text-soft);
+    max-width: 700px;
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .contact-card {
+    background: rgba(255,255,255,0.82);
+    border-radius: 24px;
+    border: 1px solid rgba(94, 140, 97, 0.16);
+    padding: 28px;
+    box-shadow: var(--shadow);
+  }
+
+  .contact-card h2 {
+    font-family: var(--font-display);
+    color: var(--green-dark);
+    margin-bottom: 10px;
+  }
+
+  .contact-card p {
+    line-height: 1.7;
+    color: var(--text-soft);
+    margin-bottom: 18px;
+  }
+
+  .contact-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 18px;
+    border-radius: 14px;
+    background: var(--discord);
+    color: white;
+    font-weight: 800;
+    transition: transform 0.2s, background 0.2s;
+  }
+
+  .contact-link:hover {
+    background: var(--discord-hover);
+    transform: translateY(-1px);
+  }
+
+  .contact-link.secondary {
+    background: var(--green-dark);
+  }
+
+  .contact-link.secondary:hover {
+    background: var(--green);
+  }
+
+  .page-note {
+    margin-top: 24px;
+    background: linear-gradient(135deg, rgba(94, 140, 97, 0.12), rgba(245, 232, 210, 0.85));
+    border-radius: 22px;
+    padding: 24px;
+  }
+
+  .page-note h2 {
+    font-family: var(--font-display);
+    color: var(--green-dark);
+    margin-bottom: 8px;
+  }
+
+  .page-note p {
+    line-height: 1.7;
+    color: var(--text-soft);
+  }
+
+  .page-note a {
+    color: var(--green-dark);
+    font-weight: 800;
+  }
+
+  @media (max-width: 760px) {
+    .page-shell { padding-top: 40px; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .contact-card { padding: 22px; }
+  }
+</style>

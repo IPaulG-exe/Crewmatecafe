@@ -1,0 +1,179 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout title="Regeln">
+  <Navbar />
+  <main class="page-shell">
+    <section class="page-hero">
+      <p class="eyebrow">Crewmate Cafe</p>
+      <h1>Regeln</h1>
+      <p class="page-intro">
+        Damit der Server für alle angenehm und fair bleibt, haben wir ein paar klare Regeln.
+        Bitte lies sie dir durch, bevor du mit dabei bist.
+      </p>
+    </section>
+
+    <section class="page-card">
+      <div class="rule-item">
+        <span class="rule-number">1</span>
+        <div>
+          <h2>Respekt vor allen</h2>
+          <p>Beleidigungen, Hass, Diskriminierung und toxisches Verhalten haben in unserem Server keinen Platz.</p>
+        </div>
+      </div>
+
+      <div class="rule-item">
+        <span class="rule-number">2</span>
+        <div>
+          <h2>Wichtige Inhalte</h2>
+          <p>Bitte teile keine illegalen Inhalte, gefährlichen Anleitungen oder unzulässige Materialien.</p>
+        </div>
+      </div>
+
+      <div class="rule-item">
+        <span class="rule-number">3</span>
+        <div>
+          <h2>Sauberer Chat</h2>
+          <p>Spam, Flood, Capslock-Missbrauch und unnötige Streitigkeiten werden von den Moderationsteams entfernt.</p>
+        </div>
+      </div>
+
+      <div class="rule-item">
+        <span class="rule-number">4</span>
+        <div>
+          <h2>Kontext vor Reaktion</h2>
+          <p>Wenn du etwas meldest oder eine Frage hast, beschreibe den Kontext so gut wie möglich.</p>
+        </div>
+      </div>
+
+      <div class="rule-item">
+        <span class="rule-number">5</span>
+        <div>
+          <h2>Moderation zählt</h2>
+          <p>Entscheidungen der Moderation sind verbindlich. Wenn du Fragen hast, melde dich freundlich im Support.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-note">
+      <h2>Hinweis</h2>
+      <p>
+        Die Regeln können jederzeit angepasst werden, um den Server fair und angenehm zu halten.
+        Wenn du etwas unklar findest, schreibe uns einfach über <a href="/kontakt">Kontakt</a>.
+      </p>
+    </section>
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  .page-shell {
+    padding: 64px 24px 96px;
+    max-width: 880px;
+    margin: 0 auto;
+  }
+
+  .page-hero {
+    margin-bottom: 28px;
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: var(--green-dark);
+    margin-bottom: 12px;
+  }
+
+  .page-hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2.1rem, 3vw, 2.8rem);
+    color: var(--green-dark);
+    margin-bottom: 12px;
+  }
+
+  .page-intro {
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: var(--text-soft);
+    max-width: 680px;
+  }
+
+  .page-card {
+    background: rgba(255,255,255,0.8);
+    border: 1px solid rgba(94, 140, 97, 0.15);
+    border-radius: 24px;
+    padding: 28px;
+    box-shadow: var(--shadow);
+    display: grid;
+    gap: 18px;
+  }
+
+  .rule-item {
+    display: flex;
+    gap: 18px;
+    align-items: start;
+    padding-bottom: 18px;
+    border-bottom: 1px solid rgba(94, 140, 97, 0.12);
+  }
+
+  .rule-item:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+
+  .rule-number {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: inline-grid;
+    place-items: center;
+    background: var(--green-dark);
+    color: white;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+
+  .rule-item h2 {
+    font-size: 1.1rem;
+    color: var(--green-dark);
+    margin-bottom: 6px;
+  }
+
+  .rule-item p,
+  .page-note p {
+    line-height: 1.7;
+    color: var(--text-soft);
+  }
+
+  .page-note {
+    margin-top: 24px;
+    background: linear-gradient(135deg, rgba(94, 140, 97, 0.12), rgba(245, 232, 210, 0.85));
+    border-radius: 22px;
+    padding: 24px;
+  }
+
+  .page-note h2 {
+    font-family: var(--font-display);
+    color: var(--green-dark);
+    margin-bottom: 8px;
+  }
+
+  .page-note a {
+    color: var(--green-dark);
+    font-weight: 800;
+  }
+
+  @media (max-width: 700px) {
+    .page-shell { padding-top: 40px; }
+    .page-card { padding: 20px; }
+    .rule-item { gap: 14px; }
+  }
+</style>

@@ -1,0 +1,242 @@
+---
+const polls = [
+  {
+    question: "Was ist euer Lieblings-Among Us Map?",
+    options: [
+      { name: "The Skeld", votes: 42, pct: 42 },
+      { name: "MIRA HQ", votes: 18, pct: 18 },
+      { name: "Polus", votes: 25, pct: 25 },
+      { name: "The Airship", votes: 15, pct: 15 },
+    ],
+    total: 100,
+  },
+  {
+    question: "Welches Mini-Game heute Abend?",
+    options: [
+      { name: "Codenames", votes: 38, pct: 38 },
+      { name: "Bobble League", votes: 29, pct: 29 },
+      { name: "Among Us", votes: 22, pct: 22 },
+      { name: "Poker Night", votes: 11, pct: 11 },
+    ],
+    total: 100,
+  },
+];
+
+const team = [
+  { name: "head", emoji: "🧚", color: "#5e8c61", desc: "Der Kopf von allem - Soma" },
+  { name: "co-head", emoji: "🍋‍🟩", color: "#a62f9a", desc: "Die stellvertretende Chefin - Jasi aka. Jasmin" },
+  { name: "moderator", emoji: "🧩", color: "#a92e2e", desc: "Die Moderatoren" },
+  { name: "cafe helferlein", emoji: "🍃", color: "#383dcd", desc: "Die Supporter - sie helfen wo sie können" },
+  { name: "booster", emoji: "🎆", color: "#801ec2", desc: "Die Booster... Danke an alle von euch!" },
+];
+---
+<section class="community" id="community">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Community Leben</span>
+      <h2 class="section-title">Immer was los!</h2>
+      <p class="section-sub">Tägliche Umfragen, epische Diskussionen und ein aktives Team, das für Spaß sorgt.</p>
+    </div>
+
+      <!-- Team & activity feed -->
+      <div class="right-col">
+        <div class="team-card">
+          <h3 class="col-title">🎭 Team Rollen</h3>
+          <div class="team-list">
+            {team.map(r => (
+              <div class="team-item">
+                <span class="team-emoji">{r.emoji}</span>
+                <span class="team-name" style={`color: ${r.color}`}>{r.name}</span>
+                <span class="team-desc">{r.desc}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div class="activity-feed">
+          <h3 class="col-title">💬 Zuletzt passiert</h3>
+          <div class="feed-items">
+            <div class="feed-item">
+              <span class="feed-avatar green">🎂</span>
+              <div>
+                <strong>Geburtstage eintragen:</strong> zeige den leuten wann du Geburtstag hast und lass dich gratulieren!
+                <span class="feed-time">10. Mai 2026</span>
+              </div>
+            </div>
+            <div class="feed-item">
+              <span class="feed-avatar">🏆</span>
+              <div>
+                <strong>Levelsystem</strong>
+                <span class="feed-time">18. Mai 2026</span>
+              </div>
+            </div>
+            <div class="feed-item">
+              <span class="feed-avatar">🎵</span>
+              <div>
+                Neues System: <strong>Ein Musik Bot</strong> läuft jetzt!
+                <span class="feed-time">23. Mai 2026</span>
+              </div>
+            </div>
+            <div class="feed-item">
+              <span class="feed-avatar">💯</span>
+              <div>
+                <strong>Memberziel geknackt</strong> Wir haben die 1240 Member geknackt... DANKE EUCH LEUDE!!!
+                <span class="feed-time">25. Mai 2026</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .community {
+    padding: 100px 0;
+  }
+  .section-header {
+    text-align: center;
+    margin-bottom: 56px;
+  }
+  .section-tag {
+    display: inline-block;
+    background: rgba(94,140,97,0.1);
+    border: 1.5px solid rgba(94,140,97,0.25);
+    color: var(--green-dark);
+    font-size: 0.78rem;
+    font-weight: 800;
+    padding: 5px 16px;
+    border-radius: 100px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 14px;
+  }
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+    color: var(--text);
+    margin-bottom: 12px;
+  }
+  .section-sub {
+    color: var(--text-soft);
+    font-size: 1rem;
+    max-width: 460px;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+
+  .community-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 24px;
+    align-items: start;
+  }
+  .col-title {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    color: var(--text);
+    margin-bottom: 16px;
+  }
+
+  /* Poll Cards */
+  .polls-col { display: flex; flex-direction: column; gap: 20px; }
+  .poll-card {
+    background: var(--white);
+    border: 1.5px solid rgba(94,140,97,0.14);
+    border-radius: var(--radius);
+    padding: 24px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.04);
+  }
+  .poll-q {
+    font-weight: 800;
+    font-size: 0.95rem;
+    color: var(--text);
+    margin-bottom: 16px;
+    line-height: 1.4;
+  }
+  .poll-options { display: flex; flex-direction: column; gap: 10px; }
+  .poll-opt {}
+  .opt-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 5px;
+    font-size: 0.83rem;
+    font-weight: 700;
+    color: var(--text-soft);
+  }
+  .opt-pct { color: var(--green-dark); }
+  .opt-bar-bg {
+    height: 8px;
+    background: var(--cream-dark);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .opt-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--green), var(--green-light));
+    border-radius: 4px;
+    animation: grow-bar 0.8s ease both;
+  }
+  @keyframes grow-bar {
+    from { width: 0 !important; }
+  }
+  .poll-total {
+    font-size: 0.75rem;
+    color: var(--text-soft);
+    margin-top: 12px;
+    font-weight: 700;
+  }
+
+  /* Right column */
+  .right-col { display: flex; flex-direction: column; gap: 20px; }
+  .teams-card, .activity-feed {
+    background: var(--white);
+    border: 1.5px solid rgba(94,140,97,0.14);
+    border-radius: var(--radius);
+    padding: 24px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.04);
+  }
+  .teams-list { display: flex; flex-direction: column; gap: 8px; }
+  .team-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    background: var(--white);
+    border-radius: 12px;
+    font-size: 0.88rem;
+  }
+  .team-emoji { font-size: 1.1rem; flex-shrink: 0; }
+  .team-name { font-weight: 800; flex-shrink: 0; }
+  .team-desc { color: var(--text-soft); font-size: 0.8rem; margin-left: auto; }
+
+  .feed-items { display: flex; flex-direction: column; gap: 12px; }
+  .feed-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(94,140,97,0.08);
+    font-size: 0.86rem;
+    color: var(--text-soft);
+    line-height: 1.5;
+  }
+  .feed-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .feed-item strong { color: var(--text); }
+  .feed-avatar {
+    font-size: 1.2rem;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .feed-time {
+    display: block;
+    font-size: 0.75rem;
+    opacity: 0.6;
+    margin-top: 2px;
+  }
+
+  @media (max-width: 800px) {
+    .community-grid { grid-template-columns: 1fr; }
+  }
+</style>
